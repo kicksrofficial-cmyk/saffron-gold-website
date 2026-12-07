@@ -1,0 +1,20 @@
+{
+  "name": "saffron-gold-banquet-restaurant",
+  "version": "1.0.0",
+  "description": "Official website, booking system, and admin panel for Saffron Gold Banquet And Restaurant, Patna",
+  "main": "server.js",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "banquet",
+    "restaurant",
+    "booking",
+    "patna",
+    "saffron-gold"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron Gold Banquet And Restaurant | Anisabad, Patna</title>
+  <link rel="icon" type="image/jpeg" href="/images/saffron-gold-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Festive Announcement Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <div class="strip-item">
+        <span class="dot-live"></span>
+        <span><strong>Now Accepting 2026–27 Bookings</strong> • Weddings, Mehndi, Receptions &amp; Family Dining</span>
+      </div>
+      <div class="strip-actions">
+        <span>📞 <a href="tel:+917463028028">+91 74630 28028</a> &nbsp;|&nbsp; <a href="tel:+917463049049">+91 74630 49049</a></span>
+        <span>📍 Anisabad, Patna - 800002</span>
+        <a href="#lookup-section" class="strip-link">Track Booking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand">
+        <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">Saffron Gold</span>
+          <span class="brand-sub">Banquet &amp; Restaurant • Patna</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#venues" class="nav-link">Banquet Halls</a>
+        <a href="#booking" class="nav-link">Availability &amp; Book</a>
+        <a href="#packages" class="nav-link">Packages</a>
+        <a href="#menu" class="nav-link">Restaurant Menu</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a href="/admin" class="btn btn-outline-sm">Admin Panel</a>
+        <a href="#booking" class="btn btn-primary-sm">Book Now</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-bg-decor"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pill-badge">Patna's Premier Celebration Destination</span>
+          <span class="pill-loc">Anisabad • New By Pass Road</span>
+        </div>
+        <h1 class="hero-title">
+          Celebrate Life's <span class="text-gradient">Golden Moments</span> in Vibrant Grandeur
+        </h1>
+        <p class="hero-desc">
+          Welcome to <strong>Saffron Gold Banquet And Restaurant</strong> at Nirmala Complex, Vishnupuri, Anisabad.
+          From royal floral wedding stages and colorful Mehndi festivities to authentic multi-cuisine family dining, every gathering shines here.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#booking" class="btn btn-saffron" onclick="selectBookingTab('banquet')">
+            <span>✨ Book Banquet Hall</span>
+          </a>
+          <a href="#booking" class="btn btn-emerald" onclick="selectBookingTab('restaurant')">
+            <span>🍽️ Reserve Dining Table</span>
+          </a>
+          <a href="#menu" class="btn btn-glass">Explore Menu</a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Collage using User Photos & Logo -->
+      <div class="hero-visual">
+        <div class="collage-frame">
+          <div class="collage-main">
+            <img src="/images/banquet-floral-stage.jpg" alt="Saffron Gold Grand Floral Banquet Stage" class="collage-img-main" />
+            <div class="collage-tag tag-rose">🌸 Grand Floral Wedding Stage</div>
+          </div>
+          <div class="collage-side">
+            <div class="collage-sub">
+              <img src="/images/banquet-mehndi-stage.jpg" alt="Vibrant Mehndi and Haldi Stage" />
+              <div class="collage-tag tag-gold">🌼 Mehndi &amp; Haldi</div>
+            </div>
+            <div class="collage-sub">
+              <img src="/images/lobby-corridor.jpg" alt="Black and Gold Marble Reception Lobby" />
+              <div class="collage-tag tag-emerald">✨ Marble Welcome Lobby</div>
+            </div>
+          </div>
+          <div class="floating-logo-seal">
+            <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Official Seal" />
+            <div>
+              <strong>Saffron Gold</strong>
+              <span>Anisabad, Patna</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Live Availability Bar -->
+    <div class="container">
+      <div class="quick-check-bar">
+        <div class="quick-check-title">
+          <span class="qc-icon">📅</span>
+          <div>
+            <strong>Quick Date Availability Check</strong>
+            <small>See real-time Banquet &amp; Restaurant slots</small>
+          </div>
+        </div>
+        <div class="quick-check-controls">
+          <input type="date" id="quickDateInput" class="qc-input" />
+          <select id="quickTypeInput" class="qc-input">
+            <option value="banquet">Banquet Hall</option>
+            <option value="restaurant">Restaurant Table</option>
+          </select>
+          <button type="button" id="quickCheckBtn" class="btn btn-saffron">Check Live Status</button>
+        </div>
+        <div id="quickCheckResult" class="quick-check-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Banquet Spaces & Dining -->
+  <section class="section venues-section" id="venues">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Our Signature Spaces</span>
+        <h2 class="section-title">Designed for Weddings, Celebrations &amp; Fine Dining</h2>
+        <p class="section-subtitle">
+          Every corner of Saffron Gold is crafted with vibrant decor, warm cove lighting, glossy marble walkways, and thoughtful hospitality.
+        </p>
+      </div>
+
+      <div class="venues-grid">
+        <article class="venue-card card-rose">
+          <div class="venue-img-wrap">
+            <img src="/images/banquet-floral-stage.jpg" alt="Grand Floral Banquet Stage" class="crop-stage" />
+            <span class="venue-badge">Up to 450 Guests</span>
+          </div>
+          <div class="venue-body">
+            <h3>Grand Floral Banquet Hall</h3>
+            <p>
+              Featuring a carved royal sofa, lush pink &amp; white rose arches, warm ambient cove lighting, and traditional Shubh Labh Ganesha jaali work—ideal for weddings, receptions, and ring ceremonies.
+            </p>
+            <ul class="venue-tags">
+              <li>Royal Stage</li>
+              <li>Central AC</li>
+              <li>Custom Florals</li>
+            </ul>
+            <a href="#booking" class="venue-cta" onclick="prefillBooking('banquet', 'Grand Floral Hall')">Book This Hall →</a>
+          </div>
+        </article>
+
+        <article class="venue-card card-saffron">
+          <div class="venue-img-wrap">
+            <img src="/images/banquet-mehndi-stage.jpg" alt="Mehndi and Haldi Courtyard Stage" />
+            <span class="venue-badge">Festive Theme Ready</span>
+          </div>
+          <div class="venue-body">
+            <h3>Mehndi &amp; Haldi Celebration Stage</h3>
+            <p>
+              Bursting with marigold garlands, emerald &amp; yellow drapes, a regal red-velvet throne, spotlights, and vibrant Rajasthani umbrellas for unforgettable Sangeet, Haldi, and Mehndi mornings.
+            </p>
+            <ul class="venue-tags">
+              <li>Marigold Decor</li>
+              <li>DJ &amp; Spotlights</li>
+              <li>Photo Backdrop</li>
+            </ul>
+            <a href="#booking" class="venue-cta" onclick="prefillBooking('banquet', 'Mehndi & Haldi Courtyard')">Reserve Mehndi Setup →</a>
+          </div>
+        </article>
+
+        <article class="venue-card card-emerald">
+          <div class="venue-img-wrap">
+            <img src="/images/lobby-corridor.jpg" alt="Black Gold Marble Corridor" />
+            <span class="venue-badge">Grand Welcome</span>
+          </div>
+          <div class="venue-body">
+            <h3>Royal Marble Lobby &amp; Family Dining</h3>
+            <p>
+              Guests enter through our gleaming black-and-gold marble corridor and illuminated reception lounge into our cozy multi-cuisine restaurant serving North Indian, Tandoor, Chinese &amp; Mughlai delights.
+            </p>
+            <ul class="venue-tags">
+              <li>80-Seat Restaurant</li>
+              <li>VIP Concierge</li>
+              <li>Family Friendly</li>
+            </ul>
+            <a href="#booking" class="venue-cta" onclick="prefillBooking('restaurant', 'Royal AC Dining Hall')">Reserve a Table →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Availability Calendar & Dual Booking Engine -->
+  <section class="section booking-section" id="booking">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Live Availability &amp; Reservations</span>
+        <h2 class="section-title">Check Open Dates &amp; Book Instantly</h2>
+        <p class="section-subtitle">
+          Select any date on our live calendar to view real-time Morning, Evening, or Full Day banquet availability and reserve your event or dining table.
+        </p>
+      </div>
+
+      <div class="booking-workspace">
+        <!-- Left: Interactive Live Availability Calendar -->
+        <div class="calendar-panel">
+          <div class="calendar-top">
+            <div>
+              <h3 id="calendarMonthTitle">Loading Calendar...</h3>
+              <p class="calendar-hint">Click any date to select it for booking</p>
+            </div>
+            <div class="calendar-nav">
+              <button type="button" id="prevMonthBtn" class="cal-nav-btn" aria-label="Previous month">‹</button>
+              <button type="button" id="nextMonthBtn" class="cal-nav-btn" aria-label="Next month">›</button>
+            </div>
+          </div>
+
+          <div class="calendar-legend">
+            <span><i class="legend-dot dot-available"></i> Available</span>
+            <span><i class="legend-dot dot-partial"></i> 1 Slot Left</span>
+            <span><i class="legend-dot dot-booked"></i> Booked / Blocked</span>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <!-- Live Selected Date Slot Breakdown -->
+          <div class="slot-status-box" id="selectedDateSummary">
+            <div class="slot-header">
+              <strong id="summaryDateLabel">Select a date</strong>
+              <span class="summary-badge" id="summaryOverallBadge">Live</span>
+            </div>
+            <div class="slot-pills" id="slotPills"></div>
+            <div class="dining-seat-info" id="diningSeatInfo"></div>
+          </div>
+        </div>
+
+        <!-- Right: Unified Booking Form -->
+        <div class="booking-form-panel">
+          <div class="booking-tabs">
+            <button type="button" class="booking-tab active" data-tab="banquet" id="tabBanquet">
+              🎊 Banquet Hall Booking
+            </button>
+            <button type="button" class="booking-tab" data-tab="restaurant" id="tabRestaurant">
+              🍽️ Restaurant Table Booking
+            </button>
+          </div>
+
+          <form id="bookingForm" class="booking-form">
+            <input type="hidden" id="bookingTypeInput" value="banquet" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerName">Full Name *</label>
+                <input type="text" id="customerName" required placeholder="e.g. Rohit Kumar" />
+              </div>
+              <div class="form-group">
+                <label for="customerPhone">Mobile Number *</label>
+                <input type="tel" id="customerPhone" required placeholder="e.g. 98350 XXXXX" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" placeholder="name@example.com (optional)" />
+              </div>
+              <div class="form-group">
+                <label for="eventDate">Event / Dining Date *</label>
+                <input type="date" id="eventDate" required />
+              </div>
+            </div>
+
+            <!-- Banquet-specific fields -->
+            <div id="banquetFields">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="banquetSlot">Preferred Time Slot *</label>
+                  <select id="banquetSlot">
+                    <option value="Morning (10 AM - 4 PM)">Morning (10 AM - 4 PM)</option>
+                    <option value="Evening (6 PM - 11:30 PM)" selected>Evening (6 PM - 11:30 PM)</option>
+                    <option value="Full Day (10 AM - 11:30 PM)">Full Day (10 AM - 11:30 PM)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="banquetEventType">Occasion / Event Type *</label>
+                  <select id="banquetEventType">
+                    <option value="Wedding Reception">Wedding Reception</option>
+                    <option value="Mehndi & Haldi">Mehndi &amp; Haldi</option>
+                    <option value="Engagement / Ring Ceremony">Engagement / Ring Ceremony</option>
+                    <option value="Birthday / Anniversary">Birthday / Anniversary</option>
+                    <option value="Corporate Conference / Party">Corporate Conference / Party</option>
+                    <option value="Tilak / Sangeet">Tilak / Sangeet</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="hallSpace">Preferred Hall Space</label>
+                  <select id="hallSpace">
+                    <option value="Grand Floral Hall">Grand Floral Hall</option>
+                    <option value="Mehndi & Haldi Courtyard">Mehndi &amp; Haldi Courtyard</option>
+                    <option value="Full Banquet Venue">Full Banquet Venue (All Spaces)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="packageSelect">Banquet Package</label>
+                  <select id="packageSelect"></select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="banquetGuests">Estimated Guests *</label>
+                  <input type="number" id="banquetGuests" min="25" max="1000" value="150" />
+                </div>
+                <div class="form-group estimate-box">
+                  <label>Estimated Package Total</label>
+                  <div class="estimate-value" id="estimateDisplay">₹0</div>
+                  <small class="estimate-note">Includes hall fee + per-plate catering</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Restaurant-specific fields -->
+            <div id="restaurantFields" class="hidden">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="diningSlot">Dining Time Slot *</label>
+                  <select id="diningSlot">
+                    <option value="Lunch (12:30 PM)">Lunch (12:30 PM)</option>
+                    <option value="Lunch (2:00 PM)">Lunch (2:00 PM)</option>
+                    <option value="Dinner (7:00 PM)">Dinner (7:00 PM)</option>
+                    <option value="Dinner (8:30 PM)" selected>Dinner (8:30 PM)</option>
+                    <option value="Dinner (10:00 PM)">Dinner (10:00 PM)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="diningGuests">Number of Guests *</label>
+                  <input type="number" id="diningGuests" min="1" max="40" value="4" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="diningZone">Seating Preference</label>
+                  <select id="diningZone">
+                    <option value="Royal AC Dining Hall">Royal AC Dining Hall</option>
+                    <option value="Family Lounge">Family Lounge (Group Sofa)</option>
+                    <option value="Celebration Corner Table">Celebration Corner Table</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="diningOccasion">Dining Occasion</label>
+                  <select id="diningOccasion">
+                    <option value="Family Dining">Family Dining</option>
+                    <option value="Birthday Dinner">Birthday Dinner</option>
+                    <option value="Anniversary Dinner">Anniversary Dinner</option>
+                    <option value="Business Lunch / Dinner">Business Lunch / Dinner</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="specialRequests">Special Requests / Decor Notes</label>
+              <textarea id="specialRequests" rows="2" placeholder="Floral theme preference, Jain food, cake table, wheelchair access, etc."></textarea>
+            </div>
+
+            <div id="bookingAlert" class="form-alert hidden"></div>
+
+            <button type="submit" class="btn btn-submit-booking" id="submitBookingBtn">
+              Confirm Booking Request
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Track Booking Status -->
+      <div class="lookup-card" id="lookup-section">
+        <div class="lookup-info">
+          <h3>Already Booked? Track Your Reservation Status</h3>
+          <p>Enter your Saffron Gold Booking ID (e.g., <code>SG-2026-1001</code>) or registered mobile number.</p>
+        </div>
+        <form id="lookupForm" class="lookup-form">
+          <input type="text" id="lookupQuery" placeholder="Booking ID or 10-digit Phone" required />
+          <button type="submit" class="btn btn-emerald">Track Status</button>
+        </form>
+        <div id="lookupResults" class="lookup-results hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banquet Packages -->
+  <section class="section packages-section" id="packages">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Curated Event Packages</span>
+        <h2 class="section-title">Transparent &amp; Customizable Banquet Packages</h2>
+        <p class="section-subtitle">
+          All-inclusive hall decor, lighting, and gourmet catering crafted by our Patna culinary team.
+        </p>
+      </div>
+      <div class="packages-grid" id="packagesGrid"></div>
+    </div>
+  </section>
+
+  <!-- Restaurant Menu -->
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Saffron Gold Kitchen</span>
+        <h2 class="section-title">Authentic Multi-Cuisine Restaurant Menu</h2>
+        <p class="section-subtitle">
+          Freshly prepared tandoori platters, saffron-infused royal curries, dum biryanis, and artisanal desserts.
+        </p>
+      </div>
+
+      <div class="menu-controls">
+        <div class="menu-tabs" id="menuCategoryTabs"></div>
+        <label class="veg-toggle">
+          <input type="checkbox" id="vegOnlyToggle" />
+          <span>Pure Veg Only</span>
+        </label>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Inside Saffron Gold</span>
+        <h2 class="section-title">Real Glimpses of Our Banquet &amp; Reception</h2>
+        <p class="section-subtitle">
+          Explore our floral stages, vibrant Mehndi setups, black-gold marble corridor, and illuminated reception area.
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info-card">
+          <div class="contact-brand-row">
+            <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Logo" class="contact-logo" />
+            <div>
+              <span class="section-eyebrow">Visit Us in Patna</span>
+              <h2>Saffron Gold Banquet And Restaurant</h2>
+            </div>
+          </div>
+
+          <div class="reception-feature">
+            <img src="/images/reception-desk.jpg" alt="Saffron Gold Reception Desk" />
+            <div class="reception-overlay">
+              <span>Our Reception &amp; Guest Concierge Desk</span>
+            </div>
+          </div>
+
+          <div class="contact-details-list">
+            <div class="contact-detail">
+              <span class="cd-icon">📍</span>
+              <div>
+                <strong>Full Address</strong>
+                <p>Nirmala Complex, Vishnupuri, New By Pass Road, Anisabad, Patna - 800002</p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <span class="cd-icon">📞</span>
+              <div>
+                <strong>Booking &amp; Dining Desk</strong>
+                <p>
+                  <a href="tel:+917463028028">+91 74630 28028</a> &nbsp;|&nbsp;
+                  <a href="tel:+917463049049">+91 74630 49049</a>
+                </p>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <span class="cd-icon">🕒</span>
+              <div>
+                <strong>Opening Hours</strong>
+                <p>Restaurant: 11:30 AM – 11:00 PM Daily &nbsp;|&nbsp; Banquet Events: 10:00 AM – 11:30 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Nirmala+Complex+Vishnupuri+New+By+Pass+Road+Anisabad+Patna+800002"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-saffron"
+            >
+              🗺️ Open in Google Maps
+            </a>
+            <a href="#booking" class="btn btn-emerald">Book Event Now</a>
+          </div>
+        </div>
+
+        <div class="inquiry-card">
+          <h3>Send a Quick Inquiry or Custom Quote Request</h3>
+          <p>Planning a customized wedding menu, corporate lunch, or bulk catering? Write to us directly.</p>
+          <form id="inquiryForm" class="inquiry-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inqName">Your Name *</label>
+                <input type="text" id="inqName" required placeholder="Full Name" />
+              </div>
+              <div class="form-group">
+                <label for="inqPhone">Phone Number *</label>
+                <input type="tel" id="inqPhone" required placeholder="Mobile Number" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="inqEmail">Email</label>
+                <input type="email" id="inqEmail" placeholder="Optional" />
+              </div>
+              <div class="form-group">
+                <label for="inqSubject">Subject</label>
+                <input type="text" id="inqSubject" placeholder="e.g. Custom Wedding Menu" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="inqMessage">Message *</label>
+              <textarea id="inqMessage" rows="4" required placeholder="Tell us your event date, guest count, or dining query..."></textarea>
+            </div>
+            <div id="inquiryAlert" class="form-alert hidden"></div>
+            <button type="submit" class="btn btn-primary-full">Send Inquiry</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Logo" />
+          <div>
+            <h3>Saffron Gold</h3>
+            <span>Banquet And Restaurant</span>
+          </div>
+        </div>
+        <p>
+          Nirmala Complex, Vishnupuri, New By Pass Road, Anisabad, Patna - 800002, Bihar.<br />
+          📞 <a href="tel:+917463028028">+91 74630 28028</a> &nbsp;|&nbsp; <a href="tel:+917463049049">+91 74630 49049</a>
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="#venues">Banquet Spaces</a>
+        <a href="#booking">Live Availability</a>
+        <a href="#packages">Event Packages</a>
+        <a href="#menu">Restaurant Menu</a>
+        <a href="#gallery">Photo Gallery</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>Management</h4>
+        <a href="#lookup-section">Track My Booking</a>
+        <a href="#contact">Get Directions</a>
+        <a href="/admin">Admin Management Panel</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Saffron Gold Banquet And Restaurant, Patna. All rights reserved.</span>
+        <span>Crafted for Anisabad's Finest Celebrations</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Gallery -->
+  <div class="modal-backdrop hidden" id="lightboxModal">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="closeLightboxBtn" aria-label="Close">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <span id="lightboxCat" class="lb-cat"></span>
+        <h4 id="lightboxTitle"></h4>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="confirmModal">
+    <div class="confirm-card">
+      <div class="confirm-icon">🎉</div>
+      <h3>Booking Request Received!</h3>
+      <p>Thank you for choosing <strong>Saffron Gold Banquet And Restaurant</strong>.</p>
+      <div class="confirm-ref-box">
+        <span>Your Booking Reference ID</span>
+        <strong id="confirmRefCode">SG-2026-0000</strong>
+      </div>
+      <div class="confirm-details" id="confirmDetails"></div>
+      <p class="confirm-note">
+        Save your Reference ID to track status anytime. Our manager at Nirmala Complex, Anisabad will confirm shortly.
+      </p>
+      <button type="button" class="btn btn-saffron" id="closeConfirmBtn">Done</button>
+    </div>
+  </div>
+
+  <!-- Package Full Menu Modal -->
+  <div class="modal-backdrop hidden" id="packageModal">
+    <div class="pkg-modal-card">
+      <div class="pkg-modal-head">
+        <div class="pkg-modal-title-wrap">
+          <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold" />
+          <div>
+            <h3 id="pkgModalTitle">Package Menu</h3>
+            <p id="pkgModalSub"></p>
+          </div>
+        </div>
+        <button type="button" class="lightbox-close pkg-modal-close" id="closePkgModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="pkg-modal-body" id="pkgModalBody"></div>
+      <div class="pkg-modal-footer">
+        <button type="button" class="btn btn-glass" onclick="window.print()">🖨️ Print Menu Sheet</button>
+        <button type="button" class="btn btn-saffron" id="pkgModalBookBtn">Book This Package</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Saffron Gold Banquet And Restaurant</title>
+  <link rel="icon" type="image/jpeg" href="/images/saffron-gold-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Logo" class="login-logo" />
+      <h1>Saffron Gold Admin</h1>
+      <p class="login-sub">Nirmala Complex, Vishnupuri, Anisabad, Patna - 800002</p>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" value="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter admin password" required />
+        </div>
+        <div id="loginError" class="alert error hidden"></div>
+        <button type="submit" class="btn btn-saffron btn-full">Sign In to Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        Default credentials: <code>admin</code> / <code>saffron@2026</code>
+      </div>
+      <a href="/" class="back-home-link">← Return to Public Website</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="adminApp" class="admin-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/images/saffron-gold-logo.jpg" alt="Saffron Gold Logo" />
+        <div>
+          <strong>Saffron Gold</strong>
+          <span>Management Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button type="button" class="side-link active" data-view="overview">📊 Overview</button>
+        <button type="button" class="side-link" data-view="bookings">📅 Bookings</button>
+        <button type="button" class="side-link" data-view="availability">🚫 Block Dates</button>
+        <button type="button" class="side-link" data-view="menu">🍽️ Restaurant Menu</button>
+        <button type="button" class="side-link" data-view="packages">🎊 Packages</button>
+        <button type="button" class="side-link" data-view="gallery">🖼️ Gallery</button>
+        <button type="button" class="side-link" data-view="inquiries">💬 Inquiries</button>
+        <button type="button" class="side-link" data-view="settings">🔐 Security</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" class="btn btn-outline-light">🌐 View Live Website</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger-outline">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div>
+          <h2 id="viewTitle">Dashboard Overview</h2>
+          <p class="topbar-addr">Saffron Gold Banquet And Restaurant • Anisabad, Patna</p>
+        </div>
+        <div class="topbar-right">
+          <span class="admin-user-pill" id="adminUserLabel">Admin</span>
+          <button type="button" class="btn btn-saffron" id="openWalkinBtn">+ Add Walk-in Booking</button>
+        </div>
+      </header>
+
+      <!-- View: Overview -->
+      <section class="admin-view" id="view-overview">
+        <div class="kpi-grid" id="kpiGrid"></div>
+        <div class="panel-card">
+          <div class="panel-head">
+            <h3>Recent Bookings &amp; Table Reservations</h3>
+            <button type="button" class="btn btn-sm" onclick="switchView('bookings')">Manage All →</button>
+          </div>
+          <div class="table-wrap" id="recentBookingsWrap"></div>
+        </div>
+      </section>
+
+      <!-- View: Bookings -->
+      <section class="admin-view hidden" id="view-bookings">
+        <div class="panel-card">
+          <div class="filter-bar">
+            <input type="text" id="bookingSearch" placeholder="Search name, phone, ref ID..." />
+            <select id="bookingTypeFilter">
+              <option value="">All Types</option>
+              <option value="banquet">Banquet Hall</option>
+              <option value="restaurant">Restaurant Table</option>
+            </select>
+            <select id="bookingStatusFilter">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <button type="button" class="btn btn-emerald" id="refreshBookingsBtn">Refresh</button>
+          </div>
+          <div class="table-wrap" id="bookingsTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- View: Block Dates -->
+      <section class="admin-view hidden" id="view-availability">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3>Block a Date or Slot</h3>
+            <p class="muted">Blocked dates appear immediately as unavailable on the public booking calendar.</p>
+            <form id="blockDateForm" class="stack-form">
+              <div class="form-group">
+                <label for="blockDateInput">Date *</label>
+                <input type="date" id="blockDateInput" required />
+              </div>
+              <div class="form-group">
+                <label for="blockSlotInput">Time Slot *</label>
+                <select id="blockSlotInput">
+                  <option value="Full Day (10 AM - 11:30 PM)">Full Day (10 AM - 11:30 PM)</option>
+                  <option value="Morning (10 AM - 4 PM)">Morning (10 AM - 4 PM)</option>
+                  <option value="Evening (6 PM - 11:30 PM)">Evening (6 PM - 11:30 PM)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="blockReasonInput">Reason</label>
+                <input type="text" id="blockReasonInput" placeholder="e.g. Offline VIP Booking / Renovation" />
+              </div>
+              <button type="submit" class="btn btn-saffron">Block Selected Slot</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Currently Blocked Dates</h3>
+            <div class="table-wrap" id="blockedDatesWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Menu Manager -->
+      <section class="admin-view hidden" id="view-menu">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3>Add New Menu Dish</h3>
+            <form id="addMenuForm" class="stack-form">
+              <div class="form-group">
+                <label for="dishName">Dish Name *</label>
+                <input type="text" id="dishName" required placeholder="e.g. Saffron Mutton Biryani" />
+              </div>
+              <div class="form-group">
+                <label for="dishCategory">Category *</label>
+                <select id="dishCategory">
+                  <option value="Welcome Drinks">Welcome Drinks</option>
+                  <option value="Starter">Starter</option>
+                  <option value="Main Course (Veg)">Main Course (Veg)</option>
+                  <option value="Main Course (Non-Veg)">Main Course (Non-Veg)</option>
+                  <option value="Dal">Dal</option>
+                  <option value="Rice">Rice</option>
+                  <option value="Breads">Breads</option>
+                  <option value="Accompaniments">Accompaniments</option>
+                  <option value="Dessert">Dessert</option>
+                  <option value="Live Counter">Live Counter</option>
+                </select>
+              </div>
+              <input type="hidden" id="dishPrice" value="0" />
+              <div class="checkbox-row">
+                <label><input type="checkbox" id="dishVeg" checked /> Pure Veg</label>
+                <label><input type="checkbox" id="dishSpecial" /> Chef's Special</label>
+              </div>
+              <div class="form-group">
+                <label for="dishDesc">Description</label>
+                <textarea id="dishDesc" rows="2" placeholder="Short appetizing description"></textarea>
+              </div>
+              <button type="submit" class="btn btn-emerald">Add to Live Menu</button>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h3>Live Restaurant Menu Items</h3>
+            <div class="table-wrap" id="adminMenuWrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Packages -->
+      <section class="admin-view hidden" id="view-packages">
+        <div class="packages-admin-grid" id="adminPackagesGrid"></div>
+      </section>
+
+      <!-- View: Gallery -->
+      <section class="admin-view hidden" id="view-gallery">
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <h3>Add Photo to Gallery</h3>
+            <form id="addGalleryForm" class="stack-form">
+              <div class="form-group">
+                <label for="galTitle">Title *</label>
+                <input type="text" id="galTitle" required placeholder="e.g. Evening Reception Lights" />
+              </div>
+              <div class="form-group">
+                <label for="galCategory">Category *</label>
+                <select id="galCategory">
+                  <option value="Banquet Stage">Banquet Stage</option>
+                  <option value="Mehndi & Haldi">Mehndi &amp; Haldi</option>
+                  <option value="Lobby & Reception">Lobby &amp; Reception</option>
+                  <option value="Decor">Decor</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="galUrl">Image Path or URL *</label>
+                <input type="text" id="galUrl" required placeholder="/images/banquet-floral-stage.jpg" />
+              </div>
+              <div class="form-group">
+                <label for="galCaption">Caption</label>
+                <textarea id="galCaption" rows="2"></textarea>
+              </div>
+              <button type="submit" class="btn btn-saffron">Add Gallery Item</button>
+            </form>
+          </div>
+          <div class="panel-card">
+            <h3>Current Gallery Photos</h3>
+            <div class="gallery-admin-list" id="adminGalleryList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Inquiries -->
+      <section class="admin-view hidden" id="view-inquiries">
+        <div class="panel-card">
+          <h3>Customer Inquiries &amp; Quote Requests</h3>
+          <div class="table-wrap" id="adminInquiriesWrap"></div>
+        </div>
+      </section>
+
+      <!-- View: Security -->
+      <section class="admin-view hidden" id="view-settings">
+        <div class="panel-card" style="max-width:520px;">
+          <h3>Change Admin Password</h3>
+          <form id="changePasswordForm" class="stack-form">
+            <div class="form-group">
+              <label for="newAdminPassword">New Password (min 6 chars)</label>
+              <input type="password" id="newAdminPassword" minlength="6" required />
+            </div>
+            <div id="passwordAlert" class="alert hidden"></div>
+            <button type="submit" class="btn btn-emerald">Update Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Walk-in Booking Modal -->
+  <div id="walkinModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Create Walk-in / Phone Booking</h3>
+        <button type="button" class="close-btn" id="closeWalkinBtn">✕</button>
+      </div>
+      <form id="walkinForm" class="stack-form">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Booking Type</label>
+            <select id="wiType">
+              <option value="banquet">Banquet Hall</option>
+              <option value="restaurant">Restaurant Table</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="wiStatus">
+              <option value="confirmed">Confirmed</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Customer Name *</label>
+            <input type="text" id="wiName" required />
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" id="wiPhone" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Date *</label>
+            <input type="date" id="wiDate" required />
+          </div>
+          <div class="form-group">
+            <label>Time Slot *</label>
+            <select id="wiSlot">
+              <option value="Evening (6 PM - 11:30 PM)">Evening (6 PM - 11:30 PM)</option>
+              <option value="Morning (10 AM - 4 PM)">Morning (10 AM - 4 PM)</option>
+              <option value="Full Day (10 AM - 11:30 PM)">Full Day (10 AM - 11:30 PM)</option>
+              <option value="Dinner (8:30 PM)">Dinner (8:30 PM)</option>
+              <option value="Lunch (1:30 PM)">Lunch (1:30 PM)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Occasion / Event</label>
+            <input type="text" id="wiEvent" value="Wedding Reception" />
+          </div>
+          <div class="form-group">
+            <label>Guests</label>
+            <input type="number" id="wiGuests" value="200" min="1" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Package (Banquet only)</label>
+          <select id="wiPackage"></select>
+        </div>
+        <div id="walkinError" class="alert error hidden"></div>
+        <button type="submit" class="btn btn-saffron btn-full">Save Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>
